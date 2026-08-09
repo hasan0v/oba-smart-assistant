@@ -1,59 +1,60 @@
 # OBA Smart Assistant
 
-🛒 AI-Powered Retail Shopping Platform for Azerbaijan Market
+An AI-powered retail platform with recommendations, demand forecasting, voice search, and analytics.
 
-<p align="center">
-  <img src="docs/images/logo.png" alt="OBA Logo" width="200"/>
-</p>
+| Field | Value |
+| --- | --- |
+| Focus | Retail AI |
+| Status | Active portfolio project |
 
-## 📋 Overview
+## Overview
+
+An AI-powered retail platform with recommendations, demand forecasting, voice search, and analytics.
+
+## Project details
 
 OBA Smart Assistant is a comprehensive retail shopping platform that combines mobile commerce with artificial intelligence to deliver personalized shopping experiences. Built specifically for the Azerbaijan market with full Azerbaijani language support.
 
-### 🌟 Key Features
+### Features
 
 | Feature | Description |
 |---------|-------------|
-| 🔐 **JWT Authentication** | Secure user registration and login with token-based auth |
-| 📦 **Product Catalog** | Full-featured catalog with categories, search, and filters |
-| 🤖 **AI Recommendations** | SVD-based collaborative filtering for personalized suggestions |
-| 🎤 **Voice Search** | Azerbaijani voice search support via speech-to-text |
-| 🛒 **Smart Cart** | Intelligent cart with savings calculation and free delivery tracking |
-| 🏆 **Gamification** | Points system with Bronze/Silver/Gold/Platinum tiers and badges |
-| ⚠️ **Complaint Classification** | AI-powered automatic complaint categorization |
-| 📈 **Demand Forecasting** | Prophet-based time series prediction for inventory management |
-| 📊 **Analytics Dashboard** | Real-time Streamlit dashboard for business insights |
-| 🔔 **Push Notifications** | Firebase-based push notifications for orders and promotions |
+| **JWT Authentication** | Secure user registration and login with token-based auth |
+| **Product Catalog** | Full-featured catalog with categories, search, and filters |
+| **AI Recommendations** | SVD-based collaborative filtering for personalized suggestions |
+| **Voice Search** | Azerbaijani voice search support via speech-to-text |
+| **Smart Cart** | Intelligent cart with savings calculation and free delivery tracking |
+| **Gamification** | Points system with Bronze/Silver/Gold/Platinum tiers and badges |
+| **Complaint Classification** | AI-powered automatic complaint categorization |
+| **Demand Forecasting** | Prophet-based time series prediction for inventory management |
+| **Analytics Dashboard** | Real-time Streamlit dashboard for business insights |
+| **Push Notifications** | Firebase-based push notifications for orders and promotions |
 
-## 🏗️ Architecture
+## Architecture
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                    Mobile App (Flutter)                      │
-│  ┌─────────────────────────────────────────────────────┐    │
-│  │ Provider State │ Voice Search │ Firebase Messaging  │    │
-│  └─────────────────────────────────────────────────────┘    │
-└────────────────────────┬────────────────────────────────────┘
-                         │ REST API
-┌────────────────────────▼────────────────────────────────────┐
-│                   Backend (FastAPI)                          │
-│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐  │
-│  │ Auth API    │  │ Product API │  │ ML Engines          │  │
-│  │ Orders API  │  │ Cart API    │  │ - Recommendations   │  │
-│  │ Complaints  │  │ Analytics   │  │ - Sentiment         │  │
-│  │ Users API   │  │ Gamification│  │ - Forecasting       │  │
-│  └─────────────┘  └─────────────┘  └─────────────────────┘  │
-└────────────┬────────────────────────────────┬───────────────┘
-             │                                │
-┌────────────▼────────────┐    ┌──────────────▼───────────────┐
-│     PostgreSQL          │    │           Redis              │
-│  - Users, Products      │    │  - Session Cache             │
-│  - Orders, Reviews      │    │  - Rate Limiting             │
-│  - Complaints           │    │  - Temporary Data            │
-└─────────────────────────┘    └──────────────────────────────┘
+
+                    Mobile App (Flutter)
+
+   Provider State  Voice Search  Firebase Messaging
+
+                          REST API
+
+                   Backend (FastAPI)
+
+   Auth API       Product API    ML Engines
+   Orders API     Cart API       - Recommendations
+   Complaints     Analytics      - Sentiment
+   Users API      Gamification   - Forecasting
+
+     PostgreSQL                         Redis
+  - Users, Products            - Session Cache
+  - Orders, Reviews            - Rate Limiting
+  - Complaints                 - Temporary Data
+
 ```
 
-## 🚀 Quick Start
+## Getting started
 
 ### Prerequisites
 
@@ -66,7 +67,6 @@ OBA Smart Assistant is a comprehensive retail shopping platform that combines mo
 
 ```bash
 git clone https://github.com/your-org/oba-smart-assistant.git
-cd oba-smart-assistant
 
 # Copy environment file
 cp .env.example .env
@@ -118,44 +118,44 @@ flutter pub get
 flutter run
 ```
 
-## 📁 Project Structure
+## Architecture
 
 ```
 oba-smart-assistant/
-├── backend/                 # FastAPI backend
-│   ├── app/
-│   │   ├── api/            # API routes
-│   │   ├── core/           # Core config & security
-│   │   ├── models/         # SQLAlchemy models
-│   │   ├── schemas/        # Pydantic schemas
-│   │   └── utils/          # Utility functions
-│   ├── ml/                 # Machine learning
-│   │   ├── models/         # Trained models
-│   │   ├── recommendation.py
-│   │   ├── sentiment.py
-│   │   ├── complaint.py
-│   │   └── forecast.py
-│   ├── scripts/            # Data & training scripts
-│   └── requirements.txt
-├── mobile/                  # Flutter mobile app
-│   ├── lib/
-│   │   ├── config/         # App configuration
-│   │   ├── models/         # Data models
-│   │   ├── providers/      # State management
-│   │   ├── screens/        # UI screens
-│   │   ├── services/       # API & auth services
-│   │   └── widgets/        # Reusable widgets
-│   └── pubspec.yaml
-├── dashboard/               # Streamlit dashboard
-│   └── app.py
-├── data/                    # Generated data files
-├── docs/                    # Documentation
-├── docker-compose.yml
-├── .env.example
-└── README.md
+ backend/                 # FastAPI backend
+    app/
+       api/            # API routes
+       core/           # Core config & security
+       models/         # SQLAlchemy models
+       schemas/        # Pydantic schemas
+       utils/          # Utility functions
+    ml/                 # Machine learning
+       models/         # Trained models
+       recommendation.py
+       sentiment.py
+       complaint.py
+       forecast.py
+    scripts/            # Data & training scripts
+    requirements.txt
+ mobile/                  # Flutter mobile app
+    lib/
+       config/         # App configuration
+       models/         # Data models
+       providers/      # State management
+       screens/        # UI screens
+       services/       # API & auth services
+       widgets/        # Reusable widgets
+    pubspec.yaml
+ dashboard/               # Streamlit dashboard
+    app.py
+ data/                    # Generated data files
+ docs/                    # Documentation
+ docker-compose.yml
+ .env.example
+ README.md
 ```
 
-## 🔧 Configuration
+## Configuration
 
 ### Environment Variables
 
@@ -177,7 +177,7 @@ static const bool enableVoiceSearch = true;
 static const bool enablePushNotifications = true;
 ```
 
-## 🧪 API Documentation
+## API Documentation
 
 ### Authentication
 
@@ -227,7 +227,7 @@ GET /api/v1/orders
 
 Full API documentation available at `/docs` when running the backend.
 
-## 🤖 Machine Learning Models
+## Machine Learning Models
 
 ### 1. Recommendation Engine (SVD)
 - **Algorithm**: Singular Value Decomposition
@@ -251,7 +251,7 @@ Full API documentation available at `/docs` when running the backend.
 - **Features**: Trend, weekly/yearly seasonality
 - **Output**: 30-day demand forecast with intervals
 
-## 📊 Dashboard Features
+## Dashboard Features
 
 - **KPI Overview**: Sales, orders, users, average order value
 - **Sales Analytics**: Trends, top products, category distribution
@@ -261,7 +261,7 @@ Full API documentation available at `/docs` when running the backend.
 - **Demand Forecast**: Product-level predictions, stock recommendations
 - **Sentiment Analysis**: Review sentiment distribution, live testing
 
-## 🛠️ Development
+## Development
 
 ### Backend Development
 
@@ -309,7 +309,7 @@ cd mobile
 flutter test
 ```
 
-## 📱 Mobile App Screenshots
+## Mobile App Screenshots
 
 <p align="center">
   <img src="docs/images/home.png" width="200"/>
@@ -318,7 +318,7 @@ flutter test
   <img src="docs/images/profile.png" width="200"/>
 </p>
 
-## 🚢 Deployment
+## Deployment
 
 ### Production with Docker
 
@@ -336,9 +336,9 @@ docker-compose -f docker-compose.prod.yml up -d
 - **GCP**: Cloud Run + Cloud SQL + Memorystore
 - **Azure**: AKS + Azure Database + Azure Cache
 
-## 📈 Roadmap
+## Roadmap
 
-### Phase 1 (MVP) ✅
+### Phase 1 (MVP)
 - [x] User authentication
 - [x] Product catalog
 - [x] Shopping cart
@@ -360,7 +360,7 @@ docker-compose -f docker-compose.prod.yml up -d
 - [ ] Marketplace features
 - [ ] Advanced analytics
 
-## 🤝 Contributing
+## Contributing
 
 1. Fork the repository
 2. Create feature branch (`git checkout -b feature/amazing-feature`)
@@ -368,11 +368,11 @@ docker-compose -f docker-compose.prod.yml up -d
 4. Push to branch (`git push origin feature/amazing-feature`)
 5. Open Pull Request
 
-## 📄 License
+## License
 
 This project is licensed under a proprietary and restricted license. Commercial use, reproduction, or distribution without prior written permission is strictly prohibited - see [LICENSE](LICENSE) file.
 
-## 📞 Support
+## Support
 
 - **Email**: support@oba.az
 - **Documentation**: [docs.oba.az](https://docs.oba.az)
@@ -381,5 +381,16 @@ This project is licensed under a proprietary and restricted license. Commercial 
 ---
 
 <p align="center">
-  Made with ❤️ in Azerbaijan
+
 </p>
+
+## Repository
+
+```bash
+git clone https://github.com/hasan0v/oba-smart-assistant.git
+cd oba-smart-assistant
+```
+
+## Status
+
+Active portfolio project.
