@@ -7,6 +7,8 @@ An AI-powered retail platform with recommendations, demand forecasting, voice se
 | Focus | Retail AI |
 | Status | Active portfolio project |
 
+**Engineering notes:** [Evaluation plan](docs/EVALUATION.md) · [Security](SECURITY.md) · [Quality workflow](.github/workflows/quality.yml)
+
 ## Overview
 
 An AI-powered retail platform with recommendations, demand forecasting, voice search, and analytics.
